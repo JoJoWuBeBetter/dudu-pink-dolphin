@@ -1,10 +1,10 @@
 /*
-  @title        海豚也是豚
+  @title        海豚也是豚 V2
   @description  粉蓝贴纸弹幕：扁平描边气泡、顶部用户名铭牌、斜放爱心蝴蝶结/小猪挂饰，按大航海等级切换平滑头像框，荆南圆体
   @author       JoJoWu
-  @updated      October 11, 2026 GMT+8
-  @version      1.2.0
-  @thumbnail    https://cdn.jsdelivr.net/gh/JoJoWuBeBetter/dudu-pink-dolphin@main/assets/thumbnail.jpg
+  @updated      October 18, 2026 GMT+8
+  @version      2.0.0
+  @thumbnail    https://cdn.jsdelivr.net/gh/JoJoWuBeBetter/dudu-pink-dolphin@main/v2/thumbnail.png
 */
 
 /* 引入荆南圆体（ZeoSeven Fonts 在线分包，SIL OFL 1.1） */
@@ -359,4 +359,45 @@
   .event--message.guard-level--3 { --nameplate-pear-color: #65b5de; }
   .event--message.guard-level--2 { --nameplate-pear-color: #b58ad5; }
   .event--message.guard-level--1 { --nameplate-pear-color: #efcb78; }
+}
+
+/* Shrink to nickname width; preserve existing maximum and layout. */
+@layer custom-css {
+  .event--message { --nameplate-min-width: 120px; }
+  .event--message > .meta > .username {
+    width: max-content;
+    min-width: min(var(--nameplate-min-width), var(--nameplate-width), max(0px, calc(100% - var(--avatar-frame-size) - var(--avatar-text-gap) - 100px)));
+    max-width: min(var(--nameplate-width), max(0px, calc(100% - var(--avatar-frame-size) - var(--avatar-text-gap) - 100px)));
+  }
+  .event--message > .meta > .username > .username-text {
+    min-width: 0;
+    flex: 0 1 auto;
+  }
+}
+
+/* Gentle upward entry, no bounce. */
+@layer custom-css {
+  .event--message {
+    --entry-rise-distance: 12px;
+    --entry-rise-duration: 220ms;
+  }
+  .can-motion .event--message {
+    animation-name: dudu-enter-up;
+    animation-duration: var(--entry-rise-duration);
+    animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+    animation-fill-mode: both;
+  }
+  .reduced-motion .event--message {
+    animation: none;
+    transition: none;
+  }
+  @keyframes dudu-enter-up {
+    from { opacity: 0; transform: translateY(var(--entry-rise-distance)); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+/* Scale the complete nameplate, preserving its center. */
+@layer custom-css {
+  .event--message { --nameplate-scale: 0.85; }
 }
