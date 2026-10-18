@@ -3,7 +3,7 @@
   @description  粉蓝贴纸弹幕：扁平描边气泡、顶部用户名铭牌、斜放爱心蝴蝶结/小猪挂饰，按大航海等级切换平滑头像框，荆南圆体
   @author       JoJoWu
   @updated      October 18, 2026 GMT+8
-  @version      2.0.0
+  @version      2.0.1
   @thumbnail    https://cdn.jsdelivr.net/gh/JoJoWuBeBetter/dudu-pink-dolphin@main/v2/thumbnail.png
 */
 
@@ -375,25 +375,17 @@
   }
 }
 
-/* Gentle upward entry, no bounce. */
+/* Horizontal entry: 800ms movement; opacity completes at 75% (600ms). */
 @layer remote-css {
-  .event--message {
-    --entry-rise-distance: 12px;
-    --entry-rise-duration: 220ms;
-  }
   .can-motion .event--message {
-    animation-name: dudu-enter-up;
-    animation-duration: var(--entry-rise-duration);
-    animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
-    animation-fill-mode: both;
+    animation-name: dudu-enter-left-fast-fade;
+    animation-duration: 800ms;                 /* 总时长不变 */
   }
-  .reduced-motion .event--message {
-    animation: none;
-    transition: none;
-  }
-  @keyframes dudu-enter-up {
-    from { opacity: 0; transform: translateY(var(--entry-rise-distance)); }
-    to { opacity: 1; transform: translateY(0); }
+  .reduced-motion .event--message { animation: none; }
+  @keyframes dudu-enter-left-fast-fade {
+    0%   { opacity: 0; transform: translateX(-32px); }
+    75%  { opacity: 1; }                       /* Opacity reaches 1 at 600ms (75% of 800ms). */
+    100% { opacity: 1; transform: translateX(0); }
   }
 }
 
