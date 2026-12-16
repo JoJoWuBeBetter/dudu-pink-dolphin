@@ -1,2 +1,5 @@
 .git-publish/
 laplace-message-frame.css
+.env
+.env.*
+!.env.example
